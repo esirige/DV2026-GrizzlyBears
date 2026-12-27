@@ -170,12 +170,7 @@ export function Access() {
           <p>
             <QuickAnswer
               href="https://epoch.ai/data/ai-models-documentation/inclusion"
-              answer={
-                <>
-                  Epoch AI lists a model as important when it is among the best of its time, much
-                  cited, much used, very expensive to train, or historic.
-                </>
-              }
+              answer="Epoch AI lists a model as important when it is among the best of its time, much cited, much used, very expensive to train, or historic."
             >
               important AI models
             </QuickAnswer>{" "}
@@ -183,37 +178,11 @@ export function Access() {
           </p>
           <p>Ten years earlier it was more than one in three.</p>
         </BigNumber>
-        <Text>
-          <p>
-            <a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">
-              <strong>AlexNet</strong>
-            </a>
-            , the 2012 model that started the current boom, came from the University of Toronto.
-          </p>
-          <p>
-            Universities publish what they find so that anyone can check it.
-            <br />
-            A company can keep its results to itself.
-          </p>
-        </Text>
         <UniversityModels class="w-full" />
         <Text>
           <p>
-            A big reason for the fall is{" "}
-            <a href="https://arxiv.org/abs/2410.23261">the price of computers</a>.
-            <br />
-            Even <strong>ETH Zurich</strong>, which runs{" "}
-            <QuickAnswer
-              href="https://www.cscs.ch/computers/alps"
-              answer={
-                <>
-                  <strong>Alps</strong>, mostly in Lugano
-                </>
-              }
-            >
-              Switzerland's national supercomputer
-            </QuickAnswer>
-            , has{" "}
+            A big reason is <a href="https://arxiv.org/abs/2410.23261">the price of compute</a>:
+            even ETH Zurich, which runs Switzerland's national supercomputer, has{" "}
             <QuickAnswer
               chart="university-computers"
               answer="Colossus 2, owned by SpaceXAI, Elon Musk's company"
@@ -221,60 +190,12 @@ export function Access() {
               less than 1% of the chips
             </QuickAnswer>{" "}
             in a single company's data center.
-          </p>
-          <p>
-            Some work with a company instead, but{" "}
-            <QuickAnswer
-              chart="university-partners"
-              answer={
-                <>
-                  Tsinghua, MIT, Stanford, Washington, Berkeley, Peking, Carnegie Mellon, New York,
-                  Cambridge and the Chinese University of Hong Kong
-                </>
-              }
-            >
-              ten universities out of 167
-            </QuickAnswer>{" "}
-            took part in <strong>half of all the models</strong> made this way.
-          </p>
-          <p>
-            China's <strong>Tsinghua</strong> leads, followed by <strong>MIT</strong> and{" "}
-            <strong>Stanford</strong>. Cambridge, Oxford, ETH and Harvard are among the first
-            twenty.
             <br />
-            Italian universities appear{" "}
-            <QuickAnswer
-              href="https://arxiv.org/abs/2210.13695"
-              answer={
-                <>
-                  <strong>La Sapienza</strong> in Rome, for DiffSBDD (2022), a model that designs
-                  medicines
-                </>
-              }
-            >
-              <strong>once</strong>
-            </QuickAnswer>
-            .
+            The other way is to work jointly with a company, but half of these models involve one of
+            the same ten prestigious universities.
           </p>
         </Text>
         <UniversityPartners class="w-full" />
-        <Text>
-          <p>
-            In 2026 only{" "}
-            <QuickAnswer
-              href="https://arxiv.org/abs/2605.02881"
-              answer={
-                <>
-                  <strong>MolmoAct 2</strong>, which controls robots. Made by the Allen Institute
-                  for AI with Amazon and universities such as Washington and Johns Hopkins
-                </>
-              }
-            >
-              <strong>one of the 119 important models</strong>
-            </QuickAnswer>{" "}
-            had any university among its makers.
-          </p>
-        </Text>
       </section>
 
       <Topic title="Who gets the best AI first?">
