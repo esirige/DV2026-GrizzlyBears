@@ -57,70 +57,16 @@ export function Access() {
         <Text>
           <p>
             A typical AI subscription <a href="https://claude.com/pricing">costs $20 a month</a>.
-          </p>
-          <p>
-            The <strong>median</strong> income per person is about $2,540 a month in the United
-            States and $1,360 in Italy.
-            <br />
-            In Nigeria the median person lives on about $26 a month, so after paying for AI there
-            would be <strong>$6 left</strong> for everything else.
-          </p>
-          <p>
-            Another{" "}
-            <QuickAnswer
-              href="https://www.anthropic.com/supported-countries"
-              answer={
-                <>
-                  <strong>China, Russia, Iran</strong>, Venezuela, North Korea, Syria, Cuba,
-                  Belarus, Hong Kong, Kosovo and Macao
-                </>
-              }
-            >
-              <strong>1.75 billion people</strong>
-            </QuickAnswer>
-            , most of them in China, live where neither{" "}
-            <a href="https://www.anthropic.com/supported-countries">
-              <strong>Anthropic</strong>
-            </a>{" "}
-            nor{" "}
-            <a href="https://developers.openai.com/api/docs/supported-countries">
-              <strong>OpenAI</strong>
-            </a>{" "}
-            officially offers its service.
-            <br />
-            Many get in anyway. People in China use{" "}
-            <a href="https://www.nbcnews.com/tech/tech-news/china-ai-chatgpt-claude-rcna588652">
-              VPNs, company accounts and other work-arounds
-            </a>
-            , and{" "}
-            <a href="https://www.chinatalk.media/p/how-to-buy-cheap-claude-tokens-in">resellers</a>{" "}
-            there offer Claude for as little as <strong>a tenth</strong> of the official price.
-          </p>
-          <p>
-            China also develops its own models, which are{" "}
-            <a href="#region-lag">five to eight months behind</a> the American ones.
-            <br />
-            Anthropic{" "}
-            <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">
-              accuses
-            </a>{" "}
-            three Chinese companies, <strong>DeepSeek, Moonshot and MiniMax</strong>, of using about
-            24,000 fake accounts to train their models on Claude's answers.
+            That is less than 1% of the median monthly income in the United States and around 1.5%
+            in Italy, but more than three quarters of what the median person in Nigeria lives on.
           </p>
         </Text>
         <SubscriptionAffordability class="w-full" />
         <Text>
           <p>
-            The price also depends on your language, because businesses that build AI into their own
-            products pay per <strong>token</strong>, the small piece of text that a model reads.
-          </p>
-          <p>
-            A common English word is usually one token, while words in other languages are often cut
-            into several.
-            <br />
-            Compared with English, the two sentences below cost{" "}
-            <strong>one and a half times as much</strong> in Italian, and{" "}
-            <strong>almost six times as much</strong> in Amharic, a language of Ethiopia.
+            The price also depends on the language, because companies that build on AI pay per
+            token. The same two sentences cost one and a half times as much in Italian as in
+            English, and almost six times as much in Amharic, a language of Ethiopia.
           </p>
         </Text>
         <LanguageTokens class="w-full" />
