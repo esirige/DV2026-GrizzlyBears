@@ -44,7 +44,7 @@ export function WeightsVsHardware({ class: className = "", detailed = false }) {
       id="weights-vs-hardware"
       class={className}
       title="Few gaming PCs can run the best free AI"
-      description="Each square is one gaming PC out of 100. Colored squares have enough graphics memory for the model. November 2026."
+      description="Gaming PCs with enough graphics memory for each model, out of 100, Nov 2026."
       details={
         <>
           <p>

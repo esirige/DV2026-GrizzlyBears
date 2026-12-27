@@ -149,7 +149,7 @@ export function ClaudeProgress({ class: className = "", detailed = false }) {
       id="claude-progress"
       class={className}
       title="Claude models have improved about twice as fast since October 2025"
-      description="Each circle is a Claude model, placed on the day Anthropic's staff could start using it. The dotted line shows where the pace of 2024 and 2025 would have led."
+      description="Ability score of each Claude model on the day Anthropic's staff could start using it. The old pace is shown by the dotted line."
       details={
         <>
           <p>

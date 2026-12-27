@@ -66,9 +66,7 @@ export function SubscriptionAffordability({ class: className = "", detailed = fa
       id="subscription-affordability"
       class={className}
       title="In Nigeria, one AI plan takes most of a month's money"
-      description={
-        'Each rectangle is a $20 note. A pile is the median income per person for a month: half the country has more, half has less. "Spending" marks countries where the survey asks what people spend, not what they earn. The ten most populous countries and Italy.'
-      }
+      description="Median monthly income per person as $20 notes, in the ten most populous countries and Italy (2025 USD)."
       captionClass="flex flex-wrap justify-center gap-x-4 gap-y-1"
       caption={
         <Key

@@ -45,7 +45,7 @@ export function LanguageTokens({ class: className = "", detailed = false }) {
       id="language-tokens"
       class={className}
       title="The same sentences cost almost six times as much in Amharic as in English"
-      description="Article 1 of the Universal Declaration of Human Rights. Each block is one token that OpenAI's GPT-5 has to read."
+      description="Tokens that OpenAI's GPT-5 reads for Article 1 of the Universal Declaration of Human Rights (one block = one token)."
       details={
         <>
           <p>

@@ -64,7 +64,7 @@ export function UniversityModels({ class: className = "", detailed = false }) {
       id="university-models"
       class={className}
       title="Universities make a smaller share of AI models, important or small"
-      description="Each square is 1 out of every 100 AI models of that year, as listed by Epoch AI. Small ones can run on a good laptop."
+      description="Share of AI models made by universities (one square = 1 model in 100)."
       captionClass="flex flex-wrap justify-center gap-x-4 gap-y-1"
       caption={<Key items={kinds} />}
       details={

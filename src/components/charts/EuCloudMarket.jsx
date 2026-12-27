@@ -63,7 +63,7 @@ export function EuCloudMarket({ class: className = "", detailed = false }) {
       id="eu-cloud-market"
       class={className}
       title="US companies run most of Europe's cloud"
-      description="Cloud computing means renting someone else's computers, and many AI services run on them. Each square is €1 out of every €100 that Europe spent on it in 2024."
+      description="Who gets every €100 that Europe spends on cloud computing (2024), and total spending by year (EUR billions)."
       details={
         <>
           <p>
