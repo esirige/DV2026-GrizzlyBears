@@ -75,76 +75,33 @@ export function Access() {
       <Topic title="Can you use a free one instead?">
         <Text>
           <p>
-            Three American companies, OpenAI, Anthropic and <strong>Google</strong>, made every
-            record-breaking AI model put on sale since 2024.
-            <br />
-            You can pay to use their models, but you cannot have a copy.
-          </p>
-          <p>
-            Other companies release <strong>open-weight models</strong>, which anyone can download
-            for free.
-            <br />
-            At the four scores marked below, free AI arrived <strong>
-              five to eight months
-            </strong>{" "}
-            after paid AI.
+            Since 2024 every record-breaking model on sale has come from OpenAI, Anthropic or
+            Google. Other companies release open-weight models, which anyone can download for free,
+            but they reach the same scores five to eight months later.
           </p>
         </Text>
         <FrontierAccess class="w-full" />
         <Text>
           <p>
-            A free model also needs a computer with enough <strong>graphics memory</strong> to hold
-            it.
+            Free to download does not mean free to run: one needs a graphics card that the model can
+            fit into, and market demand far exceeds supply.
             <br />
-            <QuickAnswer
-              href="https://research.meta.ai/blog/muse-glimmer-1-5"
-              answer={
-                <>
-                  <strong>Muse Glimmer 1.5</strong>, made by Meta
-                </>
-              }
-            >
-              The best small one
-            </QuickAnswer>{" "}
-            just fits on about <strong>one gaming PC in five</strong>.
-            <br />
-            <QuickAnswer
-              href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
-              answer={
-                <>
-                  <strong>Kimi K3.1 Pro</strong>, made by Moonshot, a Chinese company
-                </>
-              }
-            >
-              The best one overall
-            </QuickAnswer>{" "}
-            needs <strong>more memory than two servers</strong>{" "}
-            <QuickAnswer
-              href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
-              answer={
-                <>
-                  <strong>Nvidia DGX H100</strong>: eight chips with 640 GB of memory in total
-                </>
-              }
-            >
-              built for AI
-            </QuickAnswer>
+            As of December 2026, the best small model fits on one gaming PC in five, while the best
+            one overall needs more memory than two{" "}
+            <a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">
+              servers built for AI
+            </a>
             .
           </p>
         </Text>
         <WeightsVsHardware class="w-full" />
         <Text>
           <p>
-            Among fast and cheap models, free AI is <strong>as good as paid AI</strong>.
-            <br />
-            Models by DeepSeek and by <strong>Mistral</strong>, a French company, score about the
-            same as Anthropic's Claude Haiku 5.5, and using them online costs about the same too.
-          </p>
-          <p>
-            Among powerful models it is <strong>still behind</strong>.
-            <br />
-            Kimi K3.1 Pro costs <strong>half as much</strong> as Claude Opus 5.6, but scores 14
-            points less.
+            A free model that does not fit on your PC can still be used online, by paying a company
+            to run it. Among the fast and cheap ones, free AI has caught up: DeepSeek and Mistral
+            score about the same as Claude Haiku 5.5, at about the same price. Among the powerful
+            ones it is still behind: Kimi K3.1 Pro costs half as much as Claude Opus 5.6, but scores
+            14 points less.
           </p>
         </Text>
         <PriceVsAbility class="w-full" />
