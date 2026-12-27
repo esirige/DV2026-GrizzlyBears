@@ -200,36 +200,25 @@ export function Access() {
 
       <Topic title="Who gets the best AI first?">
         <Text>
-          <p>Some models are only for customers that the company invites.</p>
           <p>
-            In April 2026 Anthropic announced{" "}
-            <QuickAnswer
-              href="https://www.anthropic.com/research/mythos-preview"
-              answer={
-                <>
-                  <strong>Claude Mythos Preview</strong>
-                </>
-              }
-            >
-              an AI that is very good at finding security holes
-            </QuickAnswer>{" "}
-            in software, and gave it only to{" "}
+            Some models are only accessible to select customers. In April 2026 Anthropic invited{" "}
             <QuickAnswer
               href="https://www.anthropic.com/news/expanding-project-glasswing"
-              answer={
-                <>
-                  <strong>Amazon, Apple, Google, Microsoft, Nvidia</strong> and others
-                </>
-              }
+              answer="Amazon, Apple, Google, Microsoft, Nvidia and others"
             >
               about 50 organizations
+            </QuickAnswer>{" "}
+            to test{" "}
+            <QuickAnswer
+              href="https://www.anthropic.com/research/mythos-preview"
+              answer="Claude Mythos Preview"
+            >
+              an AI that is very good at finding security holes
             </QuickAnswer>
-            .<br />
-            It said the public would have to wait for{" "}
+            , saying the public had to wait for{" "}
             <a href="https://www.anthropic.com/glasswing">better protections against misuse</a>.
-          </p>
-          <p>
-            For <strong>three months</strong>, no AI on sale was as good at finding security holes.
+            Until September, no publicly available AI was able to match the level offered by the
+            best invite-only models.
           </p>
         </Text>
         <InvitationHeadStart class="w-full" />
