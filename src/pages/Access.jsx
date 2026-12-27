@@ -109,18 +109,14 @@ export function Access() {
 
       <Topic title="Who ends up using it?">
         <Text>
-          <p>
-            About <strong>18 people in 100</strong> use AI worldwide, and{" "}
-            <strong>30 in Italy</strong>.
-          </p>
+          <p>About 18 people in 100 use AI worldwide, and 30 in Italy.</p>
           <p>
             France is notably among the leaders of the Western world with 48, but the French mostly
-            choose an American AI: in{" "}
+            choose a US AI: in{" "}
             <a href="https://arcep.fr/uploads/tx_gspublication/barometre-du-numerique-edition-2026_PRESENTATION.pdf">
               a survey of June 2025
             </a>
-            , <strong>63 in 100</strong> users relied mainly on ChatGPT, and <strong>only 6</strong>{" "}
-            on Le Chat, made by Mistral.
+            , 63 in 100 users relied mainly on ChatGPT, and only 6 on Le Chat, made by Mistral.
           </p>
           <p>
             The United States makes the best models, but it is only at 31, about the same as Italy.
