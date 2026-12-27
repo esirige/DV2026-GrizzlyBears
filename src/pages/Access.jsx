@@ -14,8 +14,6 @@ import { UniversityPartners } from "@/components/charts/UniversityPartners";
 import { Chapter, Topic } from "@/components/Chapter";
 import { QuickAnswer } from "@/components/QuickAnswer";
 
-const basePath = import.meta.env.BASE_URL;
-
 // One idea per <p>. Closely linked sentences share it, on lines split by <br />.
 // <strong> marks a name or term where it first appears, the main figure of a section, and
 // the words that carry a comparison, such as "tripled" or "six times".
@@ -131,112 +129,37 @@ export function Access() {
             Whoever owns the computers can raise the price, change the rules or{" "}
             <QuickAnswer
               href="https://www.bloomberg.com/news/articles/2025-07-28/microsoft-suspends-services-to-rosneft-backed-india-refiner"
-              answer={
-                <>
-                  It happened to <strong>Nayara Energy</strong>, an Indian oil company. Microsoft
-                  cut off its cloud in July 2025, after the EU put sanctions on it, and later
-                  restored it.
-                </>
-              }
+              answer="It happened to Nayara Energy, an Indian oil company. Microsoft cut off its cloud in July 2025, after the EU put sanctions on it, and later restored it."
             >
               switch them off
             </QuickAnswer>
             .
             <br />
-            Having your own is called <strong>digital sovereignty</strong>.
-          </p>
-          <p>
-            Europe has little of it: three American companies take about{" "}
-            <strong>€70 of every €100</strong> it spends on cloud computing.
-          </p>
-          <p>
-            From 2017 to 2024{" "}
-            <QuickAnswer
-              href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
-              answer={
-                <>
-                  <strong>SAP and Deutsche Telekom</strong> are the largest, followed by OVHcloud,
-                  Telecom Italia and Orange
-                </>
-              }
-            >
-              Europe's own companies
-            </QuickAnswer>{" "}
-            more than <strong>tripled</strong> their sales, but the market became{" "}
-            <strong>more than six times</strong> as large.
+            In Europe, three US companies take €70 of every €100 spent on cloud computing.
+            <br />
+            As a whole, European companies have more than tripled their sales since 2017, but the
+            market has become more than six times as large in the meantime.
           </p>
         </Text>
         <EuCloudMarket class="w-full" />
         <Text>
           <p>
-            Europe's best models come from Mistral too, which lets anyone{" "}
-            <a href="https://huggingface.co/mistralai">download many of them</a>.
-          </p>
-          <p>
-            It reached{" "}
-            <QuickAnswer
-              href="https://mistral.ai/news/mistral-large-4/"
-              answer={
-                <>
-                  <strong>Mistral Large 4</strong>, in October 2026
-                </>
-              }
-            >
-              a score of 140
-            </QuickAnswer>{" "}
-            <strong>almost two years</strong> after the Americans, and{" "}
-            <QuickAnswer
-              href="https://mistral.ai/news/mistral-5/"
-              answer={
-                <>
-                  <strong>Mistral 5 Flash</strong>, in December 2026
-                </>
-              }
-            >
-              160
-            </QuickAnswer>{" "}
-            <strong>nine months</strong> after them.
+            Europe's best models all come from one company, the French Mistral.
             <br />
-            China took between <strong>five and eight months</strong> each time.
+            It lags behind the US, but the gap seems to be shrinking faster now.
+            <br />
+            Chinese labs are also behind US labs, at a steady delay of 5 to 8 months.
           </p>
         </Text>
         <RegionLag class="w-full" />
         <Text>
           <p>
-            Mistral still depends on <strong>Nvidia</strong>, an American company.
-            <br />
-            The two{" "}
-            <a href="https://mistral.ai/news/mistral-5">made the model that reached 160 together</a>
-            , and Mistral{" "}
+            The trends are encouraging, but even Mistral relies on US hardware. The latest model it
+            released was <a href="https://mistral.ai/news/mistral-5">made with Nvidia</a>, and it{" "}
             <a href="https://finance.yahoo.com/sectors/technology/articles/frances-mistral-raises-830-million-060341046.html">
               borrowed $830 million
             </a>{" "}
-            to fill its data center near Paris with Nvidia's chips.
-          </p>
-          <p>
-            Its{" "}
-            <a href="https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai">
-              main investor in 2025
-            </a>{" "}
-            was <strong>ASML</strong>, the Dutch company whose{" "}
-            <a href={`${basePath}supply-chain/`}>machines</a> every advanced chip needs.
-          </p>
-          <p>
-            In June 2026 the <strong>European Commission</strong>{" "}
-            <QuickAnswer
-              href="https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada"
-              answer={
-                <>
-                  <strong>Cloud and AI Development Act</strong>
-                </>
-              }
-            >
-              proposed a law
-            </QuickAnswer>{" "}
-            to build more data centers in Europe and help governments choose cloud services that
-            Europe controls.
-            <br />
-            It still has to be approved.
+            to buy its chips.
           </p>
         </Text>
       </Topic>
