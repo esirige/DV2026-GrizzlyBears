@@ -82,11 +82,27 @@ export function Access() {
             Free to download does not mean free to run: one needs a graphics card that the model can
             fit into, and market demand far exceeds supply.
             <br />
-            As of December 2026, the best small model fits on one gaming PC in five, while the best
-            one overall needs more memory than two{" "}
-            <a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">
+            As of December 2026,{" "}
+            <QuickAnswer
+              href="https://research.meta.ai/blog/muse-glimmer-1-5"
+              answer="Muse Glimmer 1.5, made by Meta"
+            >
+              the best small model
+            </QuickAnswer>{" "}
+            fits on one gaming PC in five, while{" "}
+            <QuickAnswer
+              href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+              answer="Kimi K3.1 Pro, made by Moonshot, a Chinese company"
+            >
+              the best one overall
+            </QuickAnswer>{" "}
+            needs more memory than two{" "}
+            <QuickAnswer
+              href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
+              answer="Nvidia DGX H100: eight chips with 640 GB of memory in total"
+            >
               servers built for AI
-            </a>
+            </QuickAnswer>
             .
           </p>
         </Text>
@@ -133,10 +149,24 @@ export function Access() {
             </QuickAnswer>
             .
             <br />
-            In Europe, three US companies take €70 of every €100 spent on cloud computing.
+            In Europe,{" "}
+            <QuickAnswer
+              href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
+              answer="Amazon, Microsoft and Google"
+            >
+              three US companies
+            </QuickAnswer>{" "}
+            take €70 of every €100 spent on cloud computing.
             <br />
-            As a whole, European companies have more than tripled their sales since 2017, but the
-            market has become more than six times as large in the meantime.
+            As a whole,{" "}
+            <QuickAnswer
+              href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
+              answer="SAP and Deutsche Telekom are the largest, followed by OVHcloud, Telecom Italia and Orange"
+            >
+              European companies
+            </QuickAnswer>{" "}
+            have more than tripled their sales since 2017, but the market has become more than six
+            times as large in the meantime.
           </p>
         </Text>
         <EuCloudMarket class="w-full" />
@@ -180,7 +210,11 @@ export function Access() {
         <Text>
           <p>
             A big reason is <a href="https://arxiv.org/abs/2410.23261">the price of compute</a>:
-            even ETH Zurich, which runs Switzerland's national supercomputer, has{" "}
+            even ETH Zurich, which runs{" "}
+            <QuickAnswer href="https://www.cscs.ch/computers/alps" answer="Alps, mostly in Lugano">
+              Switzerland's national supercomputer
+            </QuickAnswer>
+            , has{" "}
             <QuickAnswer
               chart="university-computers"
               answer="Colossus 2, owned by SpaceXAI, Elon Musk's company"
@@ -190,7 +224,14 @@ export function Access() {
             in a single company's data center.
             <br />
             The other way is to work jointly with a company, but half of these models involve one of
-            the same ten prestigious universities.
+            the same{" "}
+            <QuickAnswer
+              href="https://epoch.ai/data/ai-models"
+              answer="Tsinghua, MIT, Stanford, Washington, Berkeley, Peking, Carnegie Mellon, New York, Cambridge and the Chinese University of Hong Kong"
+            >
+              ten prestigious universities
+            </QuickAnswer>
+            .
           </p>
         </Text>
         <UniversityPartners class="w-full" />
@@ -228,10 +269,23 @@ export function Access() {
           <p>
             Some models never leave the company. In December 2026 Anthropic{" "}
             <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">wrote</a> that its
-            internal model number 7 is "substantially more capable" than the best Claude on sale at
-            the time, and that it{" "}
+            internal model number 7 is "substantially more capable" than{" "}
+            <QuickAnswer
+              href="https://www.anthropic.com/claude-fable-and-mythos-5-2"
+              answer="Claude Fable 5.2"
+            >
+              the best Claude on sale
+            </QuickAnswer>{" "}
+            at the time, and that it{" "}
             <a href="https://www.anthropic.com/dec-2026-aird-risk-update">does not plan</a> to
-            release it. Currently, the last top-tier model released by Anthropic is still model 3.
+            release it. Currently, the last top-tier model released by Anthropic is still{" "}
+            <QuickAnswer
+              href="https://www.anthropic.com/claude-fable-and-mythos-5-2"
+              answer="Claude Mythos 5.2, on 9 November 2026"
+            >
+              model 3
+            </QuickAnswer>
+            .
           </p>
           <p>
             Inside the company, these models help build the next ones. In February 2026 AI did most
