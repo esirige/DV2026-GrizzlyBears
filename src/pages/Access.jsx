@@ -15,11 +15,9 @@ import { Chapter, Topic } from "@/components/Chapter";
 import { QuickAnswer } from "@/components/QuickAnswer";
 
 // One idea per <p>. Closely linked sentences share it, on lines split by <br />.
-// <strong> marks a name or term where it first appears, the main figure of a section, and
-// the words that carry a comparison, such as "tripled" or "six times".
 function Text({ children }) {
   return (
-    <div class="relative space-y-3 text-sm leading-relaxed text-pretty text-ink-soft [&_strong]:text-ink">
+    <div class="relative space-y-3 text-sm leading-relaxed text-pretty text-ink-soft">
       {children}
     </div>
   );
@@ -226,75 +224,39 @@ export function Access() {
 
       <section class="space-y-5 border-2 border-ink bg-beige/25 p-4 sm:p-6">
         <h2 class="text-xl font-bold sm:text-2xl">The newest AI stays inside</h2>
-        <BigNumber value={8}>
-          <p>is the number of Anthropic's newest internal model.</p>
-          <p>
-            Only number 3 is known to have{" "}
-            <QuickAnswer
-              href="https://www.anthropic.com/claude-fable-and-mythos-5-2"
-              answer={
-                <>
-                  <strong>Claude Mythos 5.2</strong>, on 9 November 2026
-                </>
-              }
-            >
-              become a product
-            </QuickAnswer>
-            .
-          </p>
-        </BigNumber>
         <Text>
           <p>
-            Anthropic uses its new models before anyone can buy them, and some never go on sale.
+            Some models never leave the company. In December 2026 Anthropic{" "}
+            <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">wrote</a> that its
+            internal model number 7 is "substantially more capable" than the best Claude on sale at
+            the time, and that it{" "}
+            <a href="https://www.anthropic.com/dec-2026-aird-risk-update">does not plan</a> to
+            release it. Currently, the last top-tier model released by Anthropic is still model 3.
           </p>
           <p>
-            It <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">writes</a> that
-            number 7 is "substantially more capable" than Claude Fable 5.2, at that time the best
-            Claude on sale.
+            Inside the company, these models help build the next ones. In February 2026 AI did most
+            of the work in less than 1% of Anthropic's research. By late November it did in half of
+            it, and it wrote nearly all the code.
             <br />
-            It <a href="https://www.anthropic.com/dec-2026-aird-risk-update">does not plan</a> to
-            release number 7.
-          </p>
-        </Text>
-        <Text>
-          <p>Inside the company, these models help build the next ones.</p>
-          <p>
-            In February 2026 there was <strong>almost no</strong> research at Anthropic where AI did
-            most of the work.
-            <br />
-            By late November AI did most of the work in <strong>half</strong> of it, and wrote
-            nearly all the code.
+            However, customers cannot do the same with the latest release: Claude Opus 5.6{" "}
+            <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">
+              blocks work on building new language models
+            </a>
+            , while Anthropic's internal models have no such limit. Anthropic says this keeps
+            dangerous AI from spreading and China from catching up, while{" "}
+            <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html">critics</a> say it
+            puts more power in the hands of a few companies.
           </p>
         </Text>
         <AiResearchShare class="w-full" />
         <Text>
-          <p>Anthropic's models are also improving faster.</p>
           <p>
-            <strong>METR</strong>, an independent research group that was let in to check,{" "}
+            Anthropic's models are also improving faster: METR, an independent research group,{" "}
             <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">
               estimates
             </a>{" "}
-            that they now improve <strong>about twice as fast</strong> as before October 2025, and
-            that most of the extra speed probably comes from using AI.
-            <br />
-            The real figure, it says, could be as low as 1.3 times or as high as 3.
-          </p>
-          <p>
-            The public can check only part of this.
-            <br />
-            METR saw internal data, but Anthropic had the right to cut anything confidential from
-            the published report.
-          </p>
-          <p>
-            It cut most of the evidence that METR calls the most informative, such as how fast
-            Anthropic's algorithms are improving, what goes into its research, and forecasts for
-            future models.
-          </p>
-          <p>
-            Anthropic said the details "could accelerate other AI developers".
-            <br />
-            METR writes that the public now has to rely on its judgment "much more than would be
-            ideal".
+            about twice as fast as before October 2025, mostly thanks to AI. Anthropic cut most of
+            the key evidence from the public report, so we have to take METR's word for it.
           </p>
         </Text>
         <ClaudeProgress class="w-full" />
