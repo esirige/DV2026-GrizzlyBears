@@ -75,7 +75,7 @@ export function SubscriptionAffordability({ class: className = "", detailed = fa
           items={[
             {
               color: regionColors.us,
-              label: "The AI subscription (Claude or ChatGPT, both American)",
+              label: "The AI subscription (Claude or ChatGPT, both from the US)",
             },
             { color: neutrals.light, label: "Everything else" },
           ]}

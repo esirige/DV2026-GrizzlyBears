@@ -12,7 +12,7 @@ const parts = dataset.shares.map(({ name, percent }, index) => ({
 
 const largestMarket = Math.max(...dataset.years.map(({ market }) => market));
 const width = (billions) => `${(billions / largestMarket) * 100}%`;
-// Synergy gives the American share for one year only, so the bars do not split it.
+// Synergy gives the US share for one year only, so the bars do not split it.
 const [bigThree] = dataset.shares;
 const latest = dataset.years.find(({ year }) => year === dataset.year);
 const bigThreeBillions = (latest.market * bigThree.percent) / 100;
@@ -49,7 +49,7 @@ function OverTime() {
       </div>
       <p class="text-sm leading-snug text-ink">
         In {dataset.year}, €{Math.round(outsideEurope)} billion went to companies outside Europe.
-        Three American ones took <b>€{Math.round(bigThreeBillions)} billion</b> of it, or{" "}
+        Three US ones took <b>€{Math.round(bigThreeBillions)} billion</b> of it, or{" "}
         <b>{Math.round((bigThreeBillions / outsideEurope) * 100)}%</b>.
       </p>
     </div>
@@ -62,7 +62,7 @@ export function EuCloudMarket({ class: className = "", detailed = false }) {
       detailed={detailed}
       id="eu-cloud-market"
       class={className}
-      title="American companies run most of Europe's cloud"
+      title="US companies run most of Europe's cloud"
       description="Cloud computing means renting someone else's computers, and many AI services run on them. Each square is €1 out of every €100 that Europe spent on it in 2024."
       details={
         <>
