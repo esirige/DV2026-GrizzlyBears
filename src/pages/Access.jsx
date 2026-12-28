@@ -1,22 +1,18 @@
-import { AccessGates } from "@/components/charts/AccessGates";
 import { FrontierAccess } from "@/components/charts/FrontierAccess";
 import { InvitationHeadStart } from "@/components/charts/InvitationHeadStart";
-import { InternalModels } from "@/components/charts/InternalModels";
 import { AiResearchShare } from "@/components/charts/AiResearchShare";
 import { ClaudeProgress } from "@/components/charts/ClaudeProgress";
 import { PriceVsAbility } from "@/components/charts/PriceVsAbility";
 import { SubscriptionAffordability } from "@/components/charts/SubscriptionAffordability";
 import { WeightsVsHardware } from "@/components/charts/WeightsVsHardware";
 import { LanguageTokens } from "@/components/charts/LanguageTokens";
-import { AiUseItaly } from "@/components/charts/AiUseItaly";
 import { AiUseMap } from "@/components/charts/AiUseMap";
 import { EuCloudMarket } from "@/components/charts/EuCloudMarket";
 import { RegionLag } from "@/components/charts/RegionLag";
 import { UniversityModels } from "@/components/charts/UniversityModels";
 import { UniversityPartners } from "@/components/charts/UniversityPartners";
-import { RegionMarks } from "@/components/charts/companies";
 import { Chapter, Topic } from "@/components/Chapter";
-import { dotted, QuickAnswer } from "@/components/QuickAnswer";
+import { QuickAnswer } from "@/components/QuickAnswer";
 
 const basePath = import.meta.env.BASE_URL;
 
@@ -57,15 +53,6 @@ export function Access() {
         </>
       }
     >
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border border-ink/25 px-4 py-3 text-xs text-ink-soft">
-        <span class="font-bold text-ink">Colors in this chapter</span>
-        <RegionMarks />
-        <span>Each AI company has its own shade.</span>
-        <span>
-          <span class={dotted}>Dotted words</span> have a quick answer.
-        </span>
-      </div>
-
       <Topic title="Can you afford it?">
         <Text>
           <p>
@@ -240,13 +227,6 @@ export function Access() {
           </p>
         </Text>
         <AiUseMap class="w-full" />
-        <Text>
-          <p>
-            In Italy, adults with a degree are <strong>five times as likely</strong> to use AI as
-            those who stopped at middle school.
-          </p>
-        </Text>
-        <AiUseItaly class="w-full" />
       </Topic>
 
       <Topic title="Can Europe do it alone?">
@@ -554,7 +534,6 @@ export function Access() {
             release number 7.
           </p>
         </Text>
-        <InternalModels class="w-full" />
         <Text>
           <p>Inside the company, these models help build the next ones.</p>
           <p>
@@ -602,36 +581,6 @@ export function Access() {
           others may work the same way, but we do not have their numbers.
         </p>
       </section>
-
-      <Topic title="Who decides?">
-        <Text>
-          <p>
-            The first two rows need a computer or money.
-            <br />
-            For the next three the company chooses who may use them, and the last one is closed to
-            every customer.
-          </p>
-        </Text>
-        <AccessGates class="w-full" />
-        <Text>
-          <p>
-            Anthropic{" "}
-            <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">says</a> it
-            keeps the last one to itself to stop dangerous AI from spreading, keep progress under
-            human control, and keep China from catching up.
-          </p>
-          <p>
-            <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html">Critics</a> say this
-            will slow down legitimate research and put more power in the hands of a few companies.
-            <br />
-            Anthropic itself{" "}
-            <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">
-              writes
-            </a>{" "}
-            that "people might reasonably object that we're keeping a capability for ourselves".
-          </p>
-        </Text>
-      </Topic>
     </Chapter>
   );
 }
