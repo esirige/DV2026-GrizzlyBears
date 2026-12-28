@@ -78,7 +78,7 @@ export function FrontierAccess({ class: className = "", detailed = false }) {
       id="frontier-access"
       class={className}
       title="Free AI is months behind paid AI"
-      description="Each line follows the best model so far, and steps up when a better one comes out. Each mark has the color of the company that made it. The dotted lines show how many months free AI needed to reach a score that paid AI already had."
+      description="Best Epoch AI ability score so far. Dotted lines show the gap between paid and free AI."
       details={
         <>
           <AbilityScore />

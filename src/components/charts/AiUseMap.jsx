@@ -235,7 +235,7 @@ export function AiUseMap({ class: className = "", detailed = false }) {
       id="ai-use-map"
       class={className}
       title="Who uses AI in Europe? And in the world?"
-      description="People who use tools like ChatGPT, out of every 100 aged 15 to 64. January to March 2026."
+      description="People who use tools like ChatGPT, out of every 100 aged 15 to 64."
       details={
         <>
           <p>

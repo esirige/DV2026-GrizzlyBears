@@ -6,7 +6,7 @@ import { companyOf, regionColors } from "./companies";
 import { CompanyFilter, Toggle, ToggleRow, useChoices, useCompanies } from "./Filters";
 
 const places = [
-  { id: "us", name: "America", color: regionColors.us },
+  { id: "us", name: "US", color: regionColors.us },
   { id: "eu", name: "Europe", color: regionColors.eu },
   { id: "china", name: "China", color: regionColors.china },
 ];
@@ -36,7 +36,7 @@ function Plot() {
             <h4 class="text-sm font-bold text-ink">
               {follower === leader || !leader.best.length
                 ? follower.name
-                : `${follower.name} and America`}
+                : `${follower.name} and the US`}
             </h4>
             <BestLines
               lines={follower === leader ? [leader] : [leader, follower]}
@@ -50,7 +50,7 @@ function Plot() {
       <CompanyFilter companies={companies} drawn={[...best, ...others]}>
         <ToggleRow title="Details">
           <Toggle on={options.has("gaps")} onToggle={() => options.toggle("gaps")}>
-            Months behind America
+            Months behind the US
           </Toggle>
           <Toggle on={every} onToggle={() => options.toggle("every")}>
             Models that were not the best
@@ -68,7 +68,7 @@ export function RegionLag({ class: className = "", detailed = false }) {
       id="region-lag"
       class={className}
       title="Europe is catching up, but still months behind"
-      description="Each line follows the best model so far from that place, among those anyone can buy or download. Each mark has the color of the company that made it. The dotted lines show how many months Europe and China needed to reach a score that America already had."
+      description="Best Epoch AI ability score so far, by region. Dotted lines show the gap between the US and the others."
       details={
         <>
           <AbilityScore />

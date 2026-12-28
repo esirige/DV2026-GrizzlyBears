@@ -26,7 +26,7 @@ export function UniversityComputers({ class: className = "", detailed = false })
       id="university-computers"
       class={className}
       title="One company has far more chips than whole universities"
-      description="AI chips in one company's data center and in three computers used by universities, counted as if they were all the same chip (Nvidia H100)."
+      description="AI chips in one company's data center and in three university computers, counted as Nvidia H100 chips."
       captionClass="flex flex-wrap justify-center gap-x-4 gap-y-1"
       caption={<Key items={regionKey(["us", "eu"])} />}
       details={

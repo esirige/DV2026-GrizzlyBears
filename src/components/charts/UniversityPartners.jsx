@@ -91,7 +91,7 @@ export function UniversityPartners({ class: className = "", detailed = false }) 
       id="university-partners"
       class={className}
       title="Famous universities work with companies the most"
-      description={`AI models that each university made together with a company since 2020. The number before the name is its place among ${joint.universities} universities.`}
+      description={`AI models that each university made together with a company, and its place among ${joint.universities} universities.`}
       captionClass="flex flex-wrap justify-center gap-x-4 gap-y-1"
       caption={<Key items={regionKey(["china", "us", "eu"])} />}
       details={

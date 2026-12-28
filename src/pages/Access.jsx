@@ -14,14 +14,10 @@ import { UniversityPartners } from "@/components/charts/UniversityPartners";
 import { Chapter, Topic } from "@/components/Chapter";
 import { QuickAnswer } from "@/components/QuickAnswer";
 
-const basePath = import.meta.env.BASE_URL;
-
 // One idea per <p>. Closely linked sentences share it, on lines split by <br />.
-// <strong> marks a name or term where it first appears, the main figure of a section, and
-// the words that carry a comparison, such as "tripled" or "six times".
 function Text({ children }) {
   return (
-    <div class="relative space-y-3 text-sm leading-relaxed text-pretty text-ink-soft [&_strong]:text-ink">
+    <div class="relative space-y-3 text-sm leading-relaxed text-pretty text-ink-soft">
       {children}
     </div>
   );
@@ -57,70 +53,16 @@ export function Access() {
         <Text>
           <p>
             A typical AI subscription <a href="https://claude.com/pricing">costs $20 a month</a>.
-          </p>
-          <p>
-            The <strong>median</strong> income per person is about $2,540 a month in the United
-            States and $1,360 in Italy.
-            <br />
-            In Nigeria the median person lives on about $26 a month, so after paying for AI there
-            would be <strong>$6 left</strong> for everything else.
-          </p>
-          <p>
-            Another{" "}
-            <QuickAnswer
-              href="https://www.anthropic.com/supported-countries"
-              answer={
-                <>
-                  <strong>China, Russia, Iran</strong>, Venezuela, North Korea, Syria, Cuba,
-                  Belarus, Hong Kong, Kosovo and Macao
-                </>
-              }
-            >
-              <strong>1.75 billion people</strong>
-            </QuickAnswer>
-            , most of them in China, live where neither{" "}
-            <a href="https://www.anthropic.com/supported-countries">
-              <strong>Anthropic</strong>
-            </a>{" "}
-            nor{" "}
-            <a href="https://developers.openai.com/api/docs/supported-countries">
-              <strong>OpenAI</strong>
-            </a>{" "}
-            officially offers its service.
-            <br />
-            Many get in anyway. People in China use{" "}
-            <a href="https://www.nbcnews.com/tech/tech-news/china-ai-chatgpt-claude-rcna588652">
-              VPNs, company accounts and other work-arounds
-            </a>
-            , and{" "}
-            <a href="https://www.chinatalk.media/p/how-to-buy-cheap-claude-tokens-in">resellers</a>{" "}
-            there offer Claude for as little as <strong>a tenth</strong> of the official price.
-          </p>
-          <p>
-            China also develops its own models, which are{" "}
-            <a href="#region-lag">five to eight months behind</a> the American ones.
-            <br />
-            Anthropic{" "}
-            <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">
-              accuses
-            </a>{" "}
-            three Chinese companies, <strong>DeepSeek, Moonshot and MiniMax</strong>, of using about
-            24,000 fake accounts to train their models on Claude's answers.
+            That is less than 1% of the median monthly income in the United States and around 1.5%
+            in Italy, but more than three quarters of what the median person in Nigeria lives on.
           </p>
         </Text>
         <SubscriptionAffordability class="w-full" />
         <Text>
           <p>
-            The price also depends on your language, because businesses that build AI into their own
-            products pay per <strong>token</strong>, the small piece of text that a model reads.
-          </p>
-          <p>
-            A common English word is usually one token, while words in other languages are often cut
-            into several.
-            <br />
-            Compared with English, the two sentences below cost{" "}
-            <strong>one and a half times as much</strong> in Italian, and{" "}
-            <strong>almost six times as much</strong> in Amharic, a language of Ethiopia.
+            The price also depends on the language, because companies that build on AI pay per
+            token. The same two sentences cost one and a half times as much in Italian as in
+            English, and almost six times as much in Amharic, a language of Ethiopia.
           </p>
         </Text>
         <LanguageTokens class="w-full" />
@@ -129,59 +71,37 @@ export function Access() {
       <Topic title="Can you use a free one instead?">
         <Text>
           <p>
-            Three American companies, OpenAI, Anthropic and <strong>Google</strong>, made every
-            record-breaking AI model put on sale since 2024.
-            <br />
-            You can pay to use their models, but you cannot have a copy.
-          </p>
-          <p>
-            Other companies release <strong>open-weight models</strong>, which anyone can download
-            for free.
-            <br />
-            At the four scores marked below, free AI arrived <strong>
-              five to eight months
-            </strong>{" "}
-            after paid AI.
+            Since 2024 every record-breaking model on sale has come from OpenAI, Anthropic or
+            Google. Other companies release open-weight models, which anyone can download for free,
+            but they reach the same scores five to eight months later.
           </p>
         </Text>
         <FrontierAccess class="w-full" />
         <Text>
           <p>
-            A free model also needs a computer with enough <strong>graphics memory</strong> to hold
-            it.
+            Free to download does not mean free to run: one needs a graphics card that the model can
+            fit into, and market demand far exceeds supply.
             <br />
+            As of December 2026,{" "}
             <QuickAnswer
               href="https://research.meta.ai/blog/muse-glimmer-1-5"
-              answer={
-                <>
-                  <strong>Muse Glimmer 1.5</strong>, made by Meta
-                </>
-              }
+              answer="Muse Glimmer 1.5, made by Meta"
             >
-              The best small one
+              the best small model
             </QuickAnswer>{" "}
-            just fits on about <strong>one gaming PC in five</strong>.
-            <br />
+            fits on one gaming PC in five, while{" "}
             <QuickAnswer
               href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
-              answer={
-                <>
-                  <strong>Kimi K3.1 Pro</strong>, made by Moonshot, a Chinese company
-                </>
-              }
+              answer="Kimi K3.1 Pro, made by Moonshot, a Chinese company"
             >
-              The best one overall
+              the best one overall
             </QuickAnswer>{" "}
-            needs <strong>more memory than two servers</strong>{" "}
+            needs more memory than two{" "}
             <QuickAnswer
               href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
-              answer={
-                <>
-                  <strong>Nvidia DGX H100</strong>: eight chips with 640 GB of memory in total
-                </>
-              }
+              answer="Nvidia DGX H100: eight chips with 640 GB of memory in total"
             >
-              built for AI
+              servers built for AI
             </QuickAnswer>
             .
           </p>
@@ -189,16 +109,11 @@ export function Access() {
         <WeightsVsHardware class="w-full" />
         <Text>
           <p>
-            Among fast and cheap models, free AI is <strong>as good as paid AI</strong>.
-            <br />
-            Models by DeepSeek and by <strong>Mistral</strong>, a French company, score about the
-            same as Anthropic's Claude Haiku 5.5, and using them online costs about the same too.
-          </p>
-          <p>
-            Among powerful models it is <strong>still behind</strong>.
-            <br />
-            Kimi K3.1 Pro costs <strong>half as much</strong> as Claude Opus 5.6, but scores 14
-            points less.
+            A free model that does not fit on your PC can still be used online, by paying a company
+            to run it. Among the fast and cheap ones, free AI has caught up: DeepSeek and Mistral
+            score about the same as Claude Haiku 5.5, at about the same price. Among the powerful
+            ones it is still behind: Kimi K3.1 Pro costs half as much as Claude Opus 5.6, but scores
+            14 points less.
           </p>
         </Text>
         <PriceVsAbility class="w-full" />
@@ -206,18 +121,14 @@ export function Access() {
 
       <Topic title="Who ends up using it?">
         <Text>
-          <p>
-            About <strong>18 people in 100</strong> use AI worldwide, and{" "}
-            <strong>30 in Italy</strong>.
-          </p>
+          <p>About 18 people in 100 use AI worldwide, and 30 in Italy.</p>
           <p>
             France is notably among the leaders of the Western world with 48, but the French mostly
-            choose an American AI: in{" "}
+            choose a US AI: in{" "}
             <a href="https://arcep.fr/uploads/tx_gspublication/barometre-du-numerique-edition-2026_PRESENTATION.pdf">
               a survey of June 2025
             </a>
-            , <strong>63 in 100</strong> users relied mainly on ChatGPT, and <strong>only 6</strong>{" "}
-            on Le Chat, made by Mistral.
+            , 63 in 100 users relied mainly on ChatGPT, and only 6 on Le Chat, made by Mistral.
           </p>
           <p>
             The United States makes the best models, but it is only at 31, about the same as Italy.
@@ -232,112 +143,51 @@ export function Access() {
             Whoever owns the computers can raise the price, change the rules or{" "}
             <QuickAnswer
               href="https://www.bloomberg.com/news/articles/2025-07-28/microsoft-suspends-services-to-rosneft-backed-india-refiner"
-              answer={
-                <>
-                  It happened to <strong>Nayara Energy</strong>, an Indian oil company. Microsoft
-                  cut off its cloud in July 2025, after the EU put sanctions on it, and later
-                  restored it.
-                </>
-              }
+              answer="It happened to Nayara Energy, an Indian oil company. Microsoft cut off its cloud in July 2025, after the EU put sanctions on it, and later restored it."
             >
               switch them off
             </QuickAnswer>
             .
             <br />
-            Having your own is called <strong>digital sovereignty</strong>.
-          </p>
-          <p>
-            Europe has little of it: three American companies take about{" "}
-            <strong>€70 of every €100</strong> it spends on cloud computing.
-          </p>
-          <p>
-            From 2017 to 2024{" "}
+            In Europe,{" "}
             <QuickAnswer
               href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
-              answer={
-                <>
-                  <strong>SAP and Deutsche Telekom</strong> are the largest, followed by OVHcloud,
-                  Telecom Italia and Orange
-                </>
-              }
+              answer="Amazon, Microsoft and Google"
             >
-              Europe's own companies
+              three US companies
             </QuickAnswer>{" "}
-            more than <strong>tripled</strong> their sales, but the market became{" "}
-            <strong>more than six times</strong> as large.
+            take €70 of every €100 spent on cloud computing.
+            <br />
+            As a whole,{" "}
+            <QuickAnswer
+              href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
+              answer="SAP and Deutsche Telekom are the largest, followed by OVHcloud, Telecom Italia and Orange"
+            >
+              European companies
+            </QuickAnswer>{" "}
+            have more than tripled their sales since 2017, but the market has become more than six
+            times as large in the meantime.
           </p>
         </Text>
         <EuCloudMarket class="w-full" />
         <Text>
           <p>
-            Europe's best models come from Mistral too, which lets anyone{" "}
-            <a href="https://huggingface.co/mistralai">download many of them</a>.
-          </p>
-          <p>
-            It reached{" "}
-            <QuickAnswer
-              href="https://mistral.ai/news/mistral-large-4/"
-              answer={
-                <>
-                  <strong>Mistral Large 4</strong>, in October 2026
-                </>
-              }
-            >
-              a score of 140
-            </QuickAnswer>{" "}
-            <strong>almost two years</strong> after the Americans, and{" "}
-            <QuickAnswer
-              href="https://mistral.ai/news/mistral-5/"
-              answer={
-                <>
-                  <strong>Mistral 5 Flash</strong>, in December 2026
-                </>
-              }
-            >
-              160
-            </QuickAnswer>{" "}
-            <strong>nine months</strong> after them.
+            Europe's best models all come from one company, the French Mistral.
             <br />
-            China took between <strong>five and eight months</strong> each time.
+            It lags behind the US, but the gap seems to be shrinking faster now.
+            <br />
+            Chinese labs are also behind US labs, at a steady delay of 5 to 8 months.
           </p>
         </Text>
         <RegionLag class="w-full" />
         <Text>
           <p>
-            Mistral still depends on <strong>Nvidia</strong>, an American company.
-            <br />
-            The two{" "}
-            <a href="https://mistral.ai/news/mistral-5">made the model that reached 160 together</a>
-            , and Mistral{" "}
+            The trends are encouraging, but even Mistral relies on US hardware. The latest model it
+            released was <a href="https://mistral.ai/news/mistral-5">made with Nvidia</a>, and it{" "}
             <a href="https://finance.yahoo.com/sectors/technology/articles/frances-mistral-raises-830-million-060341046.html">
               borrowed $830 million
             </a>{" "}
-            to fill its data center near Paris with Nvidia's chips.
-          </p>
-          <p>
-            Its{" "}
-            <a href="https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai">
-              main investor in 2025
-            </a>{" "}
-            was <strong>ASML</strong>, the Dutch company whose{" "}
-            <a href={`${basePath}supply-chain/`}>machines</a> every advanced chip needs.
-          </p>
-          <p>
-            In June 2026 the <strong>European Commission</strong>{" "}
-            <QuickAnswer
-              href="https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada"
-              answer={
-                <>
-                  <strong>Cloud and AI Development Act</strong>
-                </>
-              }
-            >
-              proposed a law
-            </QuickAnswer>{" "}
-            to build more data centers in Europe and help governments choose cloud services that
-            Europe controls.
-            <br />
-            It still has to be approved.
+            to buy its chips.
           </p>
         </Text>
       </Topic>
@@ -348,12 +198,7 @@ export function Access() {
           <p>
             <QuickAnswer
               href="https://epoch.ai/data/ai-models-documentation/inclusion"
-              answer={
-                <>
-                  Epoch AI lists a model as important when it is among the best of its time, much
-                  cited, much used, very expensive to train, or historic.
-                </>
-              }
+              answer="Epoch AI lists a model as important when it is among the best of its time, much cited, much used, very expensive to train, or historic."
             >
               important AI models
             </QuickAnswer>{" "}
@@ -361,34 +206,12 @@ export function Access() {
           </p>
           <p>Ten years earlier it was more than one in three.</p>
         </BigNumber>
-        <Text>
-          <p>
-            <a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">
-              <strong>AlexNet</strong>
-            </a>
-            , the 2012 model that started the current boom, came from the University of Toronto.
-          </p>
-          <p>
-            Universities publish what they find so that anyone can check it.
-            <br />
-            A company can keep its results to itself.
-          </p>
-        </Text>
         <UniversityModels class="w-full" />
         <Text>
           <p>
-            A big reason for the fall is{" "}
-            <a href="https://arxiv.org/abs/2410.23261">the price of computers</a>.
-            <br />
-            Even <strong>ETH Zurich</strong>, which runs{" "}
-            <QuickAnswer
-              href="https://www.cscs.ch/computers/alps"
-              answer={
-                <>
-                  <strong>Alps</strong>, mostly in Lugano
-                </>
-              }
-            >
+            A big reason is <a href="https://arxiv.org/abs/2410.23261">the price of compute</a>:
+            even ETH Zurich, which runs{" "}
+            <QuickAnswer href="https://www.cscs.ch/computers/alps" answer="Alps, mostly in Lugano">
               Switzerland's national supercomputer
             </QuickAnswer>
             , has{" "}
@@ -399,94 +222,42 @@ export function Access() {
               less than 1% of the chips
             </QuickAnswer>{" "}
             in a single company's data center.
-          </p>
-          <p>
-            Some work with a company instead, but{" "}
-            <QuickAnswer
-              chart="university-partners"
-              answer={
-                <>
-                  Tsinghua, MIT, Stanford, Washington, Berkeley, Peking, Carnegie Mellon, New York,
-                  Cambridge and the Chinese University of Hong Kong
-                </>
-              }
-            >
-              ten universities out of 167
-            </QuickAnswer>{" "}
-            took part in <strong>half of all the models</strong> made this way.
-          </p>
-          <p>
-            China's <strong>Tsinghua</strong> leads, followed by <strong>MIT</strong> and{" "}
-            <strong>Stanford</strong>. Cambridge, Oxford, ETH and Harvard are among the first
-            twenty.
             <br />
-            Italian universities appear{" "}
+            The other way is to work jointly with a company, but half of these models involve one of
+            the same{" "}
             <QuickAnswer
-              href="https://arxiv.org/abs/2210.13695"
-              answer={
-                <>
-                  <strong>La Sapienza</strong> in Rome, for DiffSBDD (2022), a model that designs
-                  medicines
-                </>
-              }
+              href="https://epoch.ai/data/ai-models"
+              answer="Tsinghua, MIT, Stanford, Washington, Berkeley, Peking, Carnegie Mellon, New York, Cambridge and the Chinese University of Hong Kong"
             >
-              <strong>once</strong>
+              ten prestigious universities
             </QuickAnswer>
             .
           </p>
         </Text>
         <UniversityPartners class="w-full" />
-        <Text>
-          <p>
-            In 2026 only{" "}
-            <QuickAnswer
-              href="https://arxiv.org/abs/2605.02881"
-              answer={
-                <>
-                  <strong>MolmoAct 2</strong>, which controls robots. Made by the Allen Institute
-                  for AI with Amazon and universities such as Washington and Johns Hopkins
-                </>
-              }
-            >
-              <strong>one of the 119 important models</strong>
-            </QuickAnswer>{" "}
-            had any university among its makers.
-          </p>
-        </Text>
       </section>
 
       <Topic title="Who gets the best AI first?">
         <Text>
-          <p>Some models are only for customers that the company invites.</p>
           <p>
-            In April 2026 Anthropic announced{" "}
-            <QuickAnswer
-              href="https://www.anthropic.com/research/mythos-preview"
-              answer={
-                <>
-                  <strong>Claude Mythos Preview</strong>
-                </>
-              }
-            >
-              an AI that is very good at finding security holes
-            </QuickAnswer>{" "}
-            in software, and gave it only to{" "}
+            Some models are only accessible to select customers. In April 2026 Anthropic invited{" "}
             <QuickAnswer
               href="https://www.anthropic.com/news/expanding-project-glasswing"
-              answer={
-                <>
-                  <strong>Amazon, Apple, Google, Microsoft, Nvidia</strong> and others
-                </>
-              }
+              answer="Amazon, Apple, Google, Microsoft, Nvidia and others"
             >
               about 50 organizations
+            </QuickAnswer>{" "}
+            to test{" "}
+            <QuickAnswer
+              href="https://www.anthropic.com/research/mythos-preview"
+              answer="Claude Mythos Preview"
+            >
+              an AI that is very good at finding security holes
             </QuickAnswer>
-            .<br />
-            It said the public would have to wait for{" "}
+            , saying the public had to wait for{" "}
             <a href="https://www.anthropic.com/glasswing">better protections against misuse</a>.
-          </p>
-          <p>
-            For <strong>three months</strong>, no AI on sale was as good at finding security holes.
+            Until September, no publicly available AI was able to match the level offered by the
+            best invite-only models.
           </p>
         </Text>
         <InvitationHeadStart class="w-full" />
@@ -494,75 +265,52 @@ export function Access() {
 
       <section class="space-y-5 border-2 border-ink bg-beige/25 p-4 sm:p-6">
         <h2 class="text-xl font-bold sm:text-2xl">The newest AI stays inside</h2>
-        <BigNumber value={8}>
-          <p>is the number of Anthropic's newest internal model.</p>
+        <Text>
           <p>
-            Only number 3 is known to have{" "}
+            Some models never leave the company. In December 2026 Anthropic{" "}
+            <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">wrote</a> that its
+            internal model number 7 is "substantially more capable" than{" "}
             <QuickAnswer
               href="https://www.anthropic.com/claude-fable-and-mythos-5-2"
-              answer={
-                <>
-                  <strong>Claude Mythos 5.2</strong>, on 9 November 2026
-                </>
-              }
+              answer="Claude Fable 5.2"
             >
-              become a product
+              the best Claude on sale
+            </QuickAnswer>{" "}
+            at the time, and that it{" "}
+            <a href="https://www.anthropic.com/dec-2026-aird-risk-update">does not plan</a> to
+            release it. Currently, the last top-tier model released by Anthropic is still{" "}
+            <QuickAnswer
+              href="https://www.anthropic.com/claude-fable-and-mythos-5-2"
+              answer="Claude Mythos 5.2, on 9 November 2026"
+            >
+              model 3
             </QuickAnswer>
             .
           </p>
-        </BigNumber>
-        <Text>
           <p>
-            Anthropic uses its new models before anyone can buy them, and some never go on sale.
-          </p>
-          <p>
-            It <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">writes</a> that
-            number 7 is "substantially more capable" than Claude Fable 5.2, at that time the best
-            Claude on sale.
+            Inside the company, these models help build the next ones. In February 2026 AI did most
+            of the work in less than 1% of Anthropic's research. By late November it did in half of
+            it, and it wrote nearly all the code.
             <br />
-            It <a href="https://www.anthropic.com/dec-2026-aird-risk-update">does not plan</a> to
-            release number 7.
-          </p>
-        </Text>
-        <Text>
-          <p>Inside the company, these models help build the next ones.</p>
-          <p>
-            In February 2026 there was <strong>almost no</strong> research at Anthropic where AI did
-            most of the work.
-            <br />
-            By late November AI did most of the work in <strong>half</strong> of it, and wrote
-            nearly all the code.
+            However, customers cannot do the same with the latest release: Claude Opus 5.6{" "}
+            <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">
+              blocks work on building new language models
+            </a>
+            , while Anthropic's internal models have no such limit. Anthropic says this keeps
+            dangerous AI from spreading and China from catching up, while{" "}
+            <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html">critics</a> say it
+            puts more power in the hands of a few companies.
           </p>
         </Text>
         <AiResearchShare class="w-full" />
         <Text>
-          <p>Anthropic's models are also improving faster.</p>
           <p>
-            <strong>METR</strong>, an independent research group that was let in to check,{" "}
+            Anthropic's models are also improving faster: METR, an independent research group,{" "}
             <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">
               estimates
             </a>{" "}
-            that they now improve <strong>about twice as fast</strong> as before October 2025, and
-            that most of the extra speed probably comes from using AI.
-            <br />
-            The real figure, it says, could be as low as 1.3 times or as high as 3.
-          </p>
-          <p>
-            The public can check only part of this.
-            <br />
-            METR saw internal data, but Anthropic had the right to cut anything confidential from
-            the published report.
-          </p>
-          <p>
-            It cut most of the evidence that METR calls the most informative, such as how fast
-            Anthropic's algorithms are improving, what goes into its research, and forecasts for
-            future models.
-          </p>
-          <p>
-            Anthropic said the details "could accelerate other AI developers".
-            <br />
-            METR writes that the public now has to rely on its judgment "much more than would be
-            ideal".
+            about twice as fast as before October 2025, mostly thanks to AI. Anthropic cut most of
+            the key evidence from the public report, so we have to take METR's word for it.
           </p>
         </Text>
         <ClaudeProgress class="w-full" />

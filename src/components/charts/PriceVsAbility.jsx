@@ -85,7 +85,7 @@ export function PriceVsAbility({ class: className = "", detailed = false }) {
       id="price-vs-ability"
       class={className}
       title="Free AI has caught up on cheap models, not on powerful ones"
-      description="The ability score, and the pages of English text that each AI writes for $1 when its maker runs it. The bars of the two groups have different scales. December 2026."
+      description="Ability score, and pages of English text you get for $1 when you use each model online, Dec 2026. The two groups have different scales."
       details={
         <>
           <p>

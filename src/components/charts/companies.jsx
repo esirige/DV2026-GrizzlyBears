@@ -8,7 +8,7 @@
 // Shades of a region were picked to be as far apart as possible (OKLab). The
 // closest ones belong to companies with a single model, which has its name on it.
 export const regionColors = { us: "#1f5fa8", china: "#b3261e", eu: "#4aa564" };
-export const regionNames = { us: "American", china: "Chinese", eu: "European" };
+export const regionNames = { us: "US", china: "Chinese", eu: "European" };
 export const neutrals = { strong: "#181818", middle: "#96935f", light: "#c4c3b5" };
 
 const polygon = (points) => (r) =>

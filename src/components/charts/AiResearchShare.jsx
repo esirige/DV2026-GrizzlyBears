@@ -38,7 +38,7 @@ export function AiResearchShare({ class: className = "", detailed = false }) {
       id="ai-research-share"
       class={className}
       title="AI does most of the work in half of Anthropic's research"
-      description="The colored squares are AI's part, out of every 100. Measured by Anthropic in 2026."
+      description="AI's part of Anthropic's research and code, out of every 100, 2026."
       details={
         <>
           <p>
