@@ -9,7 +9,8 @@ export function SupplyChain() {
       number={2}
       title="Supply chain: from mines to lithography"
       current="supply-chain/"
-      lede="Every GPU depends on a long and highly concentrated supply chain. This chapter follows the physical inputs: critical minerals, their prices and the machinery needed to turn silicon into chips."
+      lede="Every GPU depends on a long and highly concentrated supply chain. This chapter follows the physical inputs:
+      critical minerals, their prices and the machinery needed to turn silicon into chips."
     >
       <Topic title="Mineral extraction and refining">
         <p class="text-sm leading-relaxed text-ink-soft">
@@ -20,18 +21,18 @@ export function SupplyChain() {
         <CriticalMineralsHeatmap class="w-full" />
       </Topic>
 
-      <Topic title="What the minerals cost">
+      <Topic title="What the metals cost">
         <p class="text-sm leading-relaxed text-ink-soft">
-          Prices show how tight these markets become as demand for electrification and data centers
-          grows together.
+          Data centers and electricity generation are among the many industries or sectors that rely on these metals.
+          Changes in these metal prices may influence the growth of AI.
         </p>
         <MineralPrices class="w-full" />
       </Topic>
 
       <Topic title="Chip production and lithography">
         <p class="text-sm leading-relaxed text-ink-soft">
-          At the top of the chip supply chain sits a near-monopoly in extreme ultraviolet
-          lithography, the equipment that prints the most advanced processors.
+          Lithography, the stage that prints circuit patterns onto silicon wafers, relies heavily on ASML,
+          the only maker of EUV machines, necessary to produce the most advanced chips.
         </p>
         <WaffleLitography class="w-full" />
       </Topic>

@@ -18,11 +18,10 @@ export function WaffleLitography({ class: className = "", detailed = false }) {
   return (
     <Chart
       detailed={detailed}
-      draft
       id="wafer-lithography"
       class={className}
-      title="Wafer lithography market share"
-      description="Estimated share by equipment supplier"
+      title="Wafer lithography market share: ASML’s dominance"
+      description="Estimated share by equipment supplier on 2024."
       figureClass="items-center gap-5"
       captionClass="flex flex-wrap justify-center gap-x-5 gap-y-2"
       caption={
@@ -34,6 +33,22 @@ export function WaffleLitography({ class: className = "", detailed = false }) {
               <strong class="font-bold text-ink">{company.percentage}</strong>
             </span>
           ))}
+        </>
+      }
+      details={
+        <>
+          <p>
+            The chart represents the value of lithography machines sold in 2024 across the entire lithography market, 
+            not only EUV machines, broken down by company.
+          </p>
+          <p>
+            In the 1990s, Japan’s Nikon and Canon were ahead of ASML. The Dutch company overtook them in 2002
+            and later became the only maker of EUV machines.
+          </p>
+          <p>
+            ASML’s lead comes from sustained innovation and close cooperation with a global network of suppliers, research centers and chipmakers.
+            Japan can buy EUV machines, but Nikon and Canon have not managed to produce them commercially.
+          </p>
         </>
       }
       source={

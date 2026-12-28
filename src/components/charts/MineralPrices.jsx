@@ -79,7 +79,7 @@ const series = dataset.commodities.map(({ id, name, unit }, index) => {
   };
 });
 const allPoints = series.flatMap(({ points }) => points);
-const defaultVisibleIds = ["aluminum", "copper", "zinc", "nickel"];
+const defaultVisibleIds = ["copper", "aluminum", "gold", "silver", "tin", "nickel", "platinum"];
 const height = 340;
 
 export function MineralPrices({ class: className = "", detailed = false }) {
@@ -197,19 +197,35 @@ export function MineralPrices({ class: className = "", detailed = false }) {
       id="mineral-prices"
       class={className}
       detailed={detailed}
-      draft
       title="Monthly prices for selected metals and minerals"
       description={`Monthly benchmark prices from ${formatMonth(dates[0])} to ${formatMonth(dates[1])}.`}
       caption={
         <ChartHint>
-          Select a legend item to show or hide its series. Hover over or focus a marker to see its
-          price.
+          By default, the chart shows metals used in chips and electronic components. 
+          Select a legend item to show or hide its series. Hover over or focus a marker to see its price.
         </ChartHint>
       }
       details={
-        <p>
-          Each commodity’s price is compared with its price in {formatMonth(dates[0])}.
-        </p>
+        <>
+          <p>
+            Each commodity’s price is compared with its price in {formatMonth(dates[0])}.
+          </p>
+          <p>
+            These metals and minerals are used in semiconductor manufacturing, data center infrastructure 
+            and electricity generation and transmission, among many other industries.
+          </p>
+          <p>
+            Copper and aluminum are widely used across all these areas.
+            Gold, silver, tin, nickel and platinum are used in chips and electronic components.
+            Iron ore and zinc support data center infrastructure.
+            Lead, nickel and silver are used in energy systems.
+          </p>
+          <p>
+            Over the period analyzed, tin, silver and copper recorded the largest price increases.
+            Silver and platinum were the most volatile, peaking in January before falling.
+            Lead and iron ore remained relatively stable and ended slightly lower.
+          </p>
+        </>
       }
       source={
         <a href="https://www.worldbank.org/en/research/commodity-markets">
