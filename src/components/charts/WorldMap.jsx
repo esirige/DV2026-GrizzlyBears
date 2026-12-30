@@ -1,5 +1,6 @@
 import { useMemo, useState } from "preact/hooks";
 import { forceCollide, forceSimulation, forceX, forceY, geoEqualEarth, geoPath } from "d3";
+import { ChartHint } from "@/components/Chart";
 import world from "@/data/world-countries.geo.json";
 
 const width = 960;
@@ -7,17 +8,19 @@ const height = 500;
 const radius = 6;
 
 const iso3ByCountry = {
+  Austria: "AUT",
   Belgium: "BEL",
-  Norway: "NOR",
   China: "CHN",
-  Japan: "JPN",
-  USA: "USA",
   France: "FRA",
   Germany: "DEU",
-  Taiwan: "TWN",
+  Japan: "JPN",
+  Malaysia: "MYS",
   Netherlands: "NLD",
-  "United Kingdom": "GBR",
+  Norway: "NOR",
   "South Korea": "KOR",
+  Taiwan: "TWN",
+  "United Kingdom": "GBR",
+  USA: "USA",
 };
 
 const projection = geoEqualEarth().fitExtent(
@@ -30,7 +33,11 @@ const projection = geoEqualEarth().fitExtent(
 const path = geoPath(projection);
 const outline = path({ type: "Sphere" });
 const shapes = world.features
-  .map((feature) => ({ iso3: feature.properties.iso3, name: feature.properties.name, d: path(feature) }))
+  .map((feature) => ({
+    iso3: feature.properties.iso3,
+    name: feature.properties.name,
+    d: path(feature),
+  }))
   .filter((shape) => shape.d);
 
 // Places each dot at its coordinates, then pushes overlapping dots apart.
@@ -52,88 +59,107 @@ function layout(companies) {
 
 export function WorldMap({ companies, groupColors }) {
   const [active, setActive] = useState(null);
+  const [hidden, setHidden] = useState(() => new Set());
+  // Laid out with every company, so dots do not move when a group is hidden.
   const nodes = useMemo(() => layout(companies), [companies]);
-  const highlighted = new Set(companies.map((c) => iso3ByCountry[c.country]));
 
-  const hovered = nodes.find((node) => node.company.name === active);
+  const groups = Object.keys(groupColors);
+  const visible = nodes.filter((node) => !hidden.has(node.company.group));
+  const highlighted = new Set(visible.map((node) => iso3ByCountry[node.company.country]));
+  const hovered = visible.find((node) => node.company.name === active);
   const onLeftHalf = hovered && hovered.x < width * 0.6;
 
+  function toggle(group) {
+    setActive(null);
+    setHidden((previous) => {
+      const next = new Set(previous);
+      if (next.has(group)) next.delete(group);
+      else if (next.size < groups.length - 1) next.add(group);
+      return next;
+    });
+  }
+
   return (
-    <div class="flex flex-col gap-4 md:flex-row md:items-center">
-      <div class="relative min-w-0 flex-1" onPointerLeave={() => setActive(null)}>
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          class="block h-auto w-full"
-          role="group"
-          aria-label="World map of company headquarters"
-        >
-          <path d={outline} fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1" />
-          {shapes.map((shape) => (
-            <path
-              key={shape.name}
-              d={shape.d}
-              fill={highlighted.has(shape.iso3) ? "#8f8f8f" : "var(--color-silver)"}
-              stroke="var(--color-paper)"
-              stroke-width="0.5"
-              stroke-linejoin="round"
-            />
-          ))}
-          {nodes.map(({ company, x, y }) => (
-            <circle
-              key={company.name}
-              cx={x}
-              cy={y}
-              r={active === company.name ? radius + 2 : radius}
-              fill={groupColors[company.group]}
-              stroke="var(--color-ink)"
-              stroke-width="1"
-              class="cursor-pointer"
-              tabIndex={0}
-              role="button"
-              aria-label={`${company.name}, ${company.city}, ${company.country}, ${company.group}`}
-              onPointerEnter={() => setActive(company.name)}
-              onClick={() => setActive(company.name)}
-              onFocus={() => setActive(company.name)}
-              onBlur={() => setActive(null)}
-            />
-          ))}
-        </svg>
-
-        {hovered && (
-          <div
-            class="pointer-events-none absolute z-10 border border-ink bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink"
-            style={{
-              top: `${(hovered.y / height) * 100}%`,
-              left: onLeftHalf ? `${(hovered.x / width) * 100}%` : undefined,
-              right: onLeftHalf ? undefined : `${100 - (hovered.x / width) * 100}%`,
-              transform: "translateY(calc(-100% - 10px))",
-            }}
+    <div class="@container min-w-0">
+      <div class="grid items-start gap-4 @min-[30rem]:grid-cols-[minmax(0,1fr)_10rem]">
+        <div class="relative min-w-0" onPointerLeave={() => setActive(null)}>
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            class="block h-auto w-full"
+            role="group"
+            aria-label="World map of companies"
           >
-            <p class="font-bold">{hovered.company.name}</p>
-            <p>
-              {hovered.company.city}, {hovered.company.country}
-            </p>
-            <p>{hovered.company.group}</p>
-          </div>
-        )}
-      </div>
+            <path d={outline} fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1" />
+            {shapes.map((shape) => (
+              <path
+                key={shape.name}
+                d={shape.d}
+                fill={highlighted.has(shape.iso3) ? "#8f8f8f" : "var(--color-silver)"}
+                stroke="var(--color-paper)"
+                stroke-width="0.5"
+                stroke-linejoin="round"
+              />
+            ))}
+            {visible.map(({ company, x, y }) => (
+              <circle
+                key={company.name}
+                cx={x}
+                cy={y}
+                r={active === company.name ? radius + 2 : radius}
+                fill={groupColors[company.group]}
+                stroke="var(--color-ink)"
+                stroke-width="1"
+                class="cursor-pointer"
+                tabIndex={0}
+                role="button"
+                aria-label={`${company.name}, ${company.city}, ${company.country}, ${company.group}`}
+                onPointerEnter={() => setActive(company.name)}
+                onClick={() => setActive(company.name)}
+                onFocus={() => setActive(company.name)}
+                onBlur={() => setActive(null)}
+              />
+            ))}
+          </svg>
 
-      <ul class="shrink-0 space-y-3 text-xs text-ink" aria-label="Colour legend">
-        {Object.entries(groupColors).map(([group, color]) => (
-          <li key={group} class="flex items-start gap-2">
-            <span
-              class="mt-0.5 size-3 shrink-0 rounded-full border border-ink"
-              style={{ backgroundColor: color }}
-            />
-            <div>
-              <p class="font-bold">{group}</p>
-              <p class="text-graphite">
-                {companies.filter((company) => company.group === group).length} companies
+          {hovered && (
+            <div
+              class="pointer-events-none absolute z-10 border border-ink bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink"
+              style={{
+                top: `${(hovered.y / height) * 100}%`,
+                left: onLeftHalf ? `${(hovered.x / width) * 100}%` : undefined,
+                right: onLeftHalf ? undefined : `${100 - (hovered.x / width) * 100}%`,
+                transform: "translateY(calc(-100% - 10px))",
+              }}
+            >
+              <p class="font-bold">{hovered.company.name}</p>
+              <p>
+                {hovered.company.city}, {hovered.company.country}
               </p>
+              <p>{hovered.company.group}</p>
             </div>
-          </li>
-        ))}
-      </ul>
+          )}
+        </div>
+
+        <div class="space-y-2 text-xs text-ink-soft">
+          <p class="font-bold text-ink">Stage</p>
+          <ChartHint>Click to hide or show.</ChartHint>
+          <div class="flex flex-wrap gap-1 @min-[30rem]:flex-col">
+            {Object.entries(groupColors).map(([group, color]) => (
+              <button
+                key={group}
+                type="button"
+                aria-pressed={!hidden.has(group)}
+                disabled={!hidden.has(group) && hidden.size === groups.length - 1}
+                onClick={() => toggle(group)}
+                class={`inline-flex cursor-pointer items-center gap-1.5 border border-ink/25 px-2 py-0.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${hidden.has(group) ? "opacity-45 line-through" : ""}`}
+              >
+                <span class="size-2.5 shrink-0 rounded-xs" style={{ backgroundColor: color }} />
+                {group} ({companies.filter((company) => company.group === group).length})
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

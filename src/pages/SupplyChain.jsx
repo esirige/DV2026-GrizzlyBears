@@ -3,6 +3,7 @@ import { MineralPrices } from "@/components/charts/MineralPrices";
 import { WaffleLitography } from "@/components/charts/WaffleLitography";
 import { MiningRefining } from "@/components/charts/MiningRefining";
 import { EquipmentDesign } from "@/components/charts/EquipmentDesign";
+import { ChipManufacturing } from "@/components/charts/ChipManufacturing";
 import { Chapter, Topic } from "@/components/Chapter";
 
 export function SupplyChain() {
@@ -75,11 +76,13 @@ export function SupplyChain() {
         <WaffleLitography class="w-full" />
       </Topic>
 
-      <Topic title={<span class="text-red-600">Stage 3: Production and testing</span>}>
+      <Topic title="Stage 3: Production and testing">
         <p class="text-sm leading-relaxed text-ink-soft">
-          Prova: descrizione fase "the production and testing".
+          The third stage turns designs into finished chips. Fabs build the circuits on silicon
+          wafers, which are then tested and cut into individual dies. These are packaged, often
+          together with high-bandwidth memory on a substrate, and tested again.
         </p>
-        <MiningRefining class="w-full mt-6" />
+        <ChipManufacturing class="w-full mt-6" />
       </Topic>
 
       <Topic title={<span class="text-red-600">Stage 4: Deployment in datacenters</span>}>

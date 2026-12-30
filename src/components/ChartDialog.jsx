@@ -3,6 +3,7 @@ import { CapexBarchart } from "@/components/charts/CapexBarchart";
 import { CdsSpreads } from "@/components/charts/CdsSpreads";
 import { CarbonIntensityMap } from "@/components/charts/CarbonIntensityMap";
 import { CarbonIntensityDistribution } from "@/components/charts/CarbonIntensityDistribution";
+import { ChipManufacturing } from "@/components/charts/ChipManufacturing";
 import { TrainingComputeRidgeline } from "@/components/charts/TrainingComputeRidgeline";
 import { CriticalMineralsHeatmap } from "@/components/charts/CriticalMineralsHeatmap";
 import { ElectricityGenerationMix } from "@/components/charts/ElectricityGenerationMix";
@@ -41,6 +42,7 @@ const charts = new Map([
   ["cds-spreads", CdsSpreads],
   ["capital-spending", CapexBarchart],
   ["critical-minerals", CriticalMineralsHeatmap],
+  ["chip-manufacturing", ChipManufacturing],
   ["electricity-generation-mix", ElectricityGenerationMix],
   ["electricity-generation-totals", ElectricityGenerationTotals],
   ["equipment-design", EquipmentDesign],
