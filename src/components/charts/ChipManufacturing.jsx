@@ -113,7 +113,7 @@ export function ChipManufacturing({ class: className = "", detailed = false }) {
           </p>
           <p>
             Key vulnerabilities: Leading-edge fabrication and advanced packaging are concentrated
-            in Taiwan, and CoWoS (Chip-on-Wafer-on-Substrate) capacity has been a major bottleneck for AI chips. 
+            in Taiwan, and CoWoS (Chip-on-Wafer-on-Substrate) capacity has been a major bottleneck for AI chips.
             HBM is supplied mainly by SK hynix, Samsung and Micron, while China’s CXMT is only beginning
             to produce it. SMIC, China’s leading foundry, has no access to EUV lithography.
           </p>
@@ -143,7 +143,7 @@ export function ChipManufacturing({ class: className = "", detailed = false }) {
           </p>
           {Object.entries(sites).map(([stage, links]) => (
             <p key={stage}>
-              <span class="font-bold text-ink">{stage}:</span>{" "}
+              <span class="text-ink">{stage}:</span>{" "}
               {links.map(([href, label], index) => (
                 <span key={label}>
                   {index > 0 && " · "}

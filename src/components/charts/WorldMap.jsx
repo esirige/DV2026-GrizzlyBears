@@ -21,6 +21,7 @@ const iso3ByCountry = {
   Taiwan: "TWN",
   "United Kingdom": "GBR",
   USA: "USA",
+  "Czech Republic": "CZE",
 };
 
 const projection = geoEqualEarth().fitExtent(

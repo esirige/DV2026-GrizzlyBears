@@ -59,26 +59,26 @@ export function EquipmentDesign({ class: className = "", detailed = false }) {
       details={
         <>
           <p>
-            Equipment manufacturing: These companies build highly specialised machines and components 
-            required in the next stage of semiconductor production, including lithography, deposition, 
+            Equipment manufacturing: These companies build highly specialised machines and components
+            required in the next stage of semiconductor production, including lithography, deposition,
             etching, cleaning and inspection equipment.
           </p>
           <p>
-            Chip design, EDA and IP: Companies develop chip architectures and circuits using EDA software 
-            (such as Synopsys and Cadence), licensed IP blocks (such as those provided by Arm) and the 
-            foundry's process design kit (PDK). Designs are simulated and verified before being sent 
+            Chip design, EDA and IP: Companies develop chip architectures and circuits using EDA software
+            (such as Synopsys and Cadence), licensed IP blocks (such as those provided by Arm) and the
+            foundry's process design kit (PDK). Designs are simulated and verified before being sent
             to foundries for manufacturing. Advanced chip design can take more than a year.
           </p>
           <p>
-            Photomask blanks: These companies manufacture specialised glass substrates used to produce 
-            photomasks. Mask manufacturers write and process circuit patterns onto these blanks to create 
+            Photomask blanks: These companies manufacture specialised glass substrates used to produce
+            photomasks. Mask manufacturers write and process circuit patterns onto these blanks to create
             the templates used during chip fabrication, with each chip layer requiring its own mask.
           </p>
           <p>
-            Key vulnerabilities: The industry is highly concentrated, with ASML being the only supplier of 
-            EUV lithography systems and the five largest equipment manufacturers accounting for approximately 
-            80% of global wafer fab equipment revenue in 2025. Chip design is also dominated by a few players, 
-            with fabless companies outsourcing production to specialised foundries, creating interdependencies 
+            Key vulnerabilities: The industry is highly concentrated, with ASML being the only supplier of
+            EUV lithography systems and the five largest equipment manufacturers accounting for approximately
+            80% of global wafer fab equipment revenue in 2025. Chip design is also dominated by a few players,
+            with fabless companies outsourcing production to specialised foundries, creating interdependencies
             across the supply chain.
           </p>
         </>
@@ -113,7 +113,7 @@ export function EquipmentDesign({ class: className = "", detailed = false }) {
         <>
           {Object.keys(groupColors).map((group) => (
             <p key={group}>
-              <strong>{group}:</strong>{" "}
+              <span class="text-ink">{group}:</span>{" "}
               {companies
                 .filter((c) => c.group === group)
                 .map((c, index) => (

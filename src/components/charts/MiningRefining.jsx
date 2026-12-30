@@ -220,7 +220,7 @@ export function MiningRefining({
       sourceNote={
         <>
           <p>
-            <strong>Mining and metals refining:</strong>{" "}
+            Mining and metals refining:{" "}
             <a href="https://www.sibelco.com/en" target="_blank" rel="noreferrer">Sibelco</a>
             {" · "}
             <a href="https://www.thequartzcorp.com/" target="_blank" rel="noreferrer">The Quartz Corp</a>
@@ -235,7 +235,7 @@ export function MiningRefining({
           </p>
 
           <p>
-            <strong>Chemicals and gases:</strong>{" "}
+            Chemicals and gases:{" "}
             <a href="https://www.ibm.com/it-it/case-studies/jsr" target="_blank" rel="noreferrer">JSR</a>
             {" · "}
             <a href="https://www.tok.co.jp/eng/" target="_blank" rel="noreferrer">Tokyo Ohka Kogyo (TOK)</a>
@@ -250,7 +250,7 @@ export function MiningRefining({
           </p>
 
           <p>
-            <strong>Silicon wafer manufacturers:</strong>{" "}
+            Silicon wafer manufacturers:{" "}
             <a href="https://www.shinetsu.co.jp/en/" target="_blank" rel="noreferrer">Shin-Etsu Handotai (SEH)</a>
             {" · "}
             <a href="https://www.sumcosi.com/english/" target="_blank" rel="noreferrer">SUMCO</a>

@@ -4,6 +4,7 @@ import { WaffleLitography } from "@/components/charts/WaffleLitography";
 import { MiningRefining } from "@/components/charts/MiningRefining";
 import { EquipmentDesign } from "@/components/charts/EquipmentDesign";
 import { ChipManufacturing } from "@/components/charts/ChipManufacturing";
+import { ChipDeployment } from "@/components/charts/ChipDeployment";
 import { Chapter, Topic } from "@/components/Chapter";
 
 export function SupplyChain() {
@@ -85,11 +86,13 @@ export function SupplyChain() {
         <ChipManufacturing class="w-full mt-6" />
       </Topic>
 
-      <Topic title={<span class="text-red-600">Stage 4: Deployment in datacenters</span>}>
+      <Topic title="Stage 4: Deployment in datacenters">
         <p class="text-sm leading-relaxed text-ink-soft">
-          Prova: descrizione fase "the preparation of equipment and chip design".
+          The final stage integrates chips into servers and networking equipment, 
+          which are installed in datacenters. These facilities provide the computing 
+          capacity used to train and run AI models and other applications.
         </p>
-        <MiningRefining class="w-full mt-6" />
+        <ChipDeployment class="w-full mt-6" />
       </Topic>
     </Chapter>
   );
