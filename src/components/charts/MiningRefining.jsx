@@ -121,6 +121,30 @@ const companies = [
     lat: 48.14,
     group: "Silicon wafer manufacturers",
   },
+    {
+    name: "Wacker",
+    city: "Munich",
+    country: "Germany",
+    lon: 11.58,
+    lat: 48.14,
+    group: "Mining and metals refining",
+  },
+  {
+    name: "Linde",
+    city: "Woking",
+    country: "United Kingdom",
+    lon: -0.56,
+    lat: 51.32,
+    group: "Chemicals and gases",
+  },
+  {
+    name: "SK Siltron",
+    city: "Gumi",
+    country: "South Korea",
+    lon: 128.34,
+    lat: 36.12,
+    group: "Silicon wafer manufacturers",
+  },
 ];
 
 export function MiningRefining({
@@ -132,7 +156,7 @@ export function MiningRefining({
       id="mining-refining"
       class={className}
       detailed={detailed}
-      title="Companies across the semiconductor supply chain"
+      title="Suppliers of semiconductor materials"
       description="Selected companies involved in the supply of raw materials, chemicals, gases and silicon wafers."
       details={
         <>
@@ -185,6 +209,11 @@ export function MiningRefining({
           >
             USGS – Mineral Commodity Summaries (2026), p. 154
           </a>
+          {" · borders: "}
+          <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noreferrer">
+            world-atlas
+          </a>{" "}
+          (Natural Earth, 1:110m, public domain)
         </>
       }
   
@@ -201,6 +230,8 @@ export function MiningRefining({
             <a href="http://www.sino-ge.com/" target="_blank" rel="noreferrer">Yunnan Germanium</a>
             {" · "}
             <a href="https://it.wikipedia.org/wiki/CHINALCO" target="_blank" rel="noreferrer">Chalco</a>
+            {" · "}
+            <a href="https://www.wacker.com/" target="_blank" rel="noreferrer">Wacker</a>
           </p>
 
           <p>
@@ -214,6 +245,8 @@ export function MiningRefining({
             <a href="https://www.entegris.com/" target="_blank" rel="noreferrer">Entegris</a>
             {" · "}
             <a href="https://electronics.airliquide.com/" target="_blank" rel="noreferrer">Air Liquide</a>
+            {" · "}
+            <a href="https://www.linde.com/" target="_blank" rel="noreferrer">Linde</a>
           </p>
 
           <p>
@@ -225,6 +258,8 @@ export function MiningRefining({
             <a href="https://www.sas-globalwafers.com/" target="_blank" rel="noreferrer">GlobalWafers</a>
             {" · "}
             <a href="https://www.siltronic.com/en/" target="_blank" rel="noreferrer">Siltronic</a>
+            {" · "}
+            <a href="https://www.sksiltron.com/" target="_blank" rel="noreferrer">SK Siltron</a>
           </p>
         </>
       }

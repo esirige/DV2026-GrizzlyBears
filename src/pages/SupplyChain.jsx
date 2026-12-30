@@ -2,6 +2,7 @@ import { CriticalMineralsHeatmap } from "@/components/charts/CriticalMineralsHea
 import { MineralPrices } from "@/components/charts/MineralPrices";
 import { WaffleLitography } from "@/components/charts/WaffleLitography";
 import { MiningRefining } from "@/components/charts/MiningRefining";
+import { EquipmentDesign } from "@/components/charts/EquipmentDesign";
 import { Chapter, Topic } from "@/components/Chapter";
 
 export function SupplyChain() {
@@ -57,11 +58,13 @@ export function SupplyChain() {
         <MineralPrices class="w-full" />
       </Topic>
 
-      <Topic title={<span class="text-red-600">Stage 2: Equipment and chip design</span>}>
+      <Topic title="Stage 2: Equipment and chip design">
         <p class="text-sm leading-relaxed text-ink-soft">
-          Prova: descrizione fase "the preparation of equipment and chip design".
+          The second stage prepares production through three parallel activities: equipment makers build the 
+          specialised machines used in chip factories, chip designers define and verify the circuits, and 
+          suppliers manufacture the photomask blanks that are later patterned to create the masks used in chip fabrication.
         </p>
-        <MiningRefining class="w-full mt-6" />
+        <EquipmentDesign class="w-full mt-6" />
       </Topic>
 
       <Topic title="Lithography Machine Industry">

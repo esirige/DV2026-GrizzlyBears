@@ -7,8 +7,17 @@ const height = 500;
 const radius = 6;
 
 const iso3ByCountry = {
-  Belgium: "BEL", Norway: "NOR", China: "CHN", Japan: "JPN",
-  USA: "USA", France: "FRA", Germany: "DEU", Taiwan: "TWN",
+  Belgium: "BEL",
+  Norway: "NOR",
+  China: "CHN",
+  Japan: "JPN",
+  USA: "USA",
+  France: "FRA",
+  Germany: "DEU",
+  Taiwan: "TWN",
+  Netherlands: "NLD",
+  "United Kingdom": "GBR",
+  "South Korea": "KOR",
 };
 
 const projection = geoEqualEarth().fitExtent(

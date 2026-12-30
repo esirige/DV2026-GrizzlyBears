@@ -16,6 +16,7 @@ import { OpenRouterTokens } from "@/components/charts/OpenRouterTokens";
 import { OpenRouterWeeklyTokens } from "@/components/charts/OpenRouterWeeklyTokens";
 import { OpenRouterPricePerToken } from "@/components/charts/OpenRouterPricePerToken";
 import { DatacenterDevelopment } from "@/components/charts/DatacenterDevelopment";
+import { EquipmentDesign } from "@/components/charts/EquipmentDesign";
 import { CvesByYear } from "@/components/charts/CvesByYear";
 import { ConsumerPrices } from "@/components/charts/ConsumerPrices";
 import { FrontierAccess } from "@/components/charts/FrontierAccess";
@@ -42,6 +43,7 @@ const charts = new Map([
   ["critical-minerals", CriticalMineralsHeatmap],
   ["electricity-generation-mix", ElectricityGenerationMix],
   ["electricity-generation-totals", ElectricityGenerationTotals],
+  ["equipment-design", EquipmentDesign],
   ["wafer-lithography", WaffleLitography],
   ["mineral-prices", MineralPrices],
   ["mining-refining", MiningRefining],
