@@ -16,16 +16,26 @@ export function SupplyChain() {
       <Topic title="Stages of the supply chain">
         <p class="text-sm leading-relaxed text-ink-soft">
           The AI chip supply chain can be divided into four stages: the extraction and refining of materials, the preparation of
-          equipment and chip design, production and testing, and finally the deployment of chips in datacenters.         
+          equipment and chip design,  the production and testing of chips, and finally the deployment of chips in datacenters.         
         </p>
         <p class="text-sm leading-relaxed text-ink-soft">
           Each stage also relies heavily on energy generation and transmission, which are discussed in more detail in other chapters.
-        </p>       
+        </p>
+        <p class="text-sm leading-relaxed text-ink-soft">
+          Companies tend to specialise in specific stages of the supply chain due to the technological complexity, specialised knowledge 
+          and high investment costs required in each field. This allows them to develop advanced expertise and achieve significant 
+          growth within their respective areas. However, this specialisation also creates strong interdependencies across the supply 
+          chain, making it vulnerable to potential bottlenecks and disruptions. Furthermore, companies are often located in different 
+          countries and geographical regions, exposing the supply chain to additional risks arising from geopolitical tensions and 
+          international conflicts.
+        </p>
       </Topic>
 
-      <Topic title={<span class="text-red-600">Stage 2: Extraction and refining of materials</span>}>
+      <Topic title="Stage 1: Extraction and refining of materials">
         <p class="text-sm leading-relaxed text-ink-soft">
-          Prova: descrizione fase "the extraction and refining of materials".
+          The first stage begins with the extraction and refining of two groups of materials: minerals and metals, and gases,
+          chemicals and polymers. Some of the processed materials are used directly in later stages, while others are used
+          to make silicon wafers, the base on which most chips are built.
         </p>
         <MiningRefining class="w-full mt-6" />
       </Topic>

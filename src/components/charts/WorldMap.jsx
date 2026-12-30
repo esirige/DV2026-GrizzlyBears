@@ -1,60 +1,127 @@
-import { useState } from "preact/hooks";
-import worldMap from "../../assets/world.png";
+import { useMemo, useState } from "preact/hooks";
+import { forceCollide, forceSimulation, forceX, forceY, geoEqualEarth, geoPath } from "d3";
+import world from "@/data/world-countries.geo.json";
 
-const toX = (lon) => 1216 + 7 * lon;
-const toY = (lat) => 655 - 7 * lat;
+const width = 960;
+const height = 500;
+const radius = 6;
 
-export function WorldMap({ companies, colors }) {
+const iso3ByCountry = {
+  Belgium: "BEL", Norway: "NOR", China: "CHN", Japan: "JPN",
+  USA: "USA", France: "FRA", Germany: "DEU", Taiwan: "TWN",
+};
+
+const projection = geoEqualEarth().fitExtent(
+  [
+    [4, 4],
+    [width - 4, height - 4],
+  ],
+  { type: "Sphere" },
+);
+const path = geoPath(projection);
+const outline = path({ type: "Sphere" });
+const shapes = world.features
+  .map((feature) => ({ iso3: feature.properties.iso3, name: feature.properties.name, d: path(feature) }))
+  .filter((shape) => shape.d);
+
+// Places each dot at its coordinates, then pushes overlapping dots apart.
+function layout(companies) {
+  const nodes = companies.map((company) => {
+    const [x, y] = projection([company.lon, company.lat]);
+    return { company, x, y, targetX: x, targetY: y };
+  });
+
+  forceSimulation(nodes)
+    .force("x", forceX((node) => node.targetX).strength(0.3))
+    .force("y", forceY((node) => node.targetY).strength(0.3))
+    .force("collide", forceCollide(radius + 1).iterations(3))
+    .stop()
+    .tick(200);
+
+  return nodes;
+}
+
+export function WorldMap({ companies, groupColors }) {
   const [active, setActive] = useState(null);
-  const left = active ? (toX(active.lon) / 2576) * 100 : 0;
-  const top = active ? (toY(active.lat) / 1116) * 100 : 0;
+  const nodes = useMemo(() => layout(companies), [companies]);
+  const highlighted = new Set(companies.map((c) => iso3ByCountry[c.country]));
+
+  const hovered = nodes.find((node) => node.company.name === active);
+  const onLeftHalf = hovered && hovered.x < width * 0.6;
 
   return (
     <div class="flex flex-col gap-4 md:flex-row md:items-center">
-      <div class="relative min-w-0 flex-1">
-        <svg viewBox="0 0 2576 1116" class="h-auto w-full">
-          <image href={worldMap} width="2576" height="1116" />
-          {companies.map((c) => (
+      <div class="relative min-w-0 flex-1" onPointerLeave={() => setActive(null)}>
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          class="block h-auto w-full"
+          role="group"
+          aria-label="World map of company headquarters"
+        >
+          <path d={outline} fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1" />
+          {shapes.map((shape) => (
+            <path
+              key={shape.name}
+              d={shape.d}
+              fill={highlighted.has(shape.iso3) ? "#8f8f8f" : "var(--color-silver)"}
+              stroke="var(--color-paper)"
+              stroke-width="0.5"
+              stroke-linejoin="round"
+            />
+          ))}
+          {nodes.map(({ company, x, y }) => (
             <circle
-              key={c.name}
-              cx={toX(c.lon)}
-              cy={toY(c.lat)}
-              r="18"
-              fill={colors[c.country]}
-              stroke="#fff"
-              stroke-width="3"
+              key={company.name}
+              cx={x}
+              cy={y}
+              r={active === company.name ? radius + 2 : radius}
+              fill={groupColors[company.group]}
+              stroke="var(--color-ink)"
+              stroke-width="1"
               class="cursor-pointer"
               tabIndex={0}
-              aria-label={`${c.name}, ${c.city}, ${c.country}`}
-              onMouseEnter={() => setActive(c)}
-              onMouseLeave={() => setActive(null)}
-              onFocus={() => setActive(c)}
+              role="button"
+              aria-label={`${company.name}, ${company.city}, ${company.country}, ${company.group}`}
+              onPointerEnter={() => setActive(company.name)}
+              onClick={() => setActive(company.name)}
+              onFocus={() => setActive(company.name)}
               onBlur={() => setActive(null)}
-              onClick={() => setActive(c)}
             />
           ))}
         </svg>
-        {active && (
+
+        {hovered && (
           <div
-            class="pointer-events-none absolute border border-ink bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink"
+            class="pointer-events-none absolute z-10 border border-ink bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink"
             style={{
-              left: `${left}%`,
-              top: `${top}%`,
-              transform: `translate(-${left}%, -130%)`,
+              top: `${(hovered.y / height) * 100}%`,
+              left: onLeftHalf ? `${(hovered.x / width) * 100}%` : undefined,
+              right: onLeftHalf ? undefined : `${100 - (hovered.x / width) * 100}%`,
+              transform: "translateY(calc(-100% - 10px))",
             }}
           >
-            <strong>{active.name}</strong>
-            <br />
-            {active.city}, {active.country}
+            <p class="font-bold">{hovered.company.name}</p>
+            <p>
+              {hovered.company.city}, {hovered.company.country}
+            </p>
+            <p>{hovered.company.group}</p>
           </div>
         )}
       </div>
 
-      <ul class="shrink-0 space-y-1 text-xs text-ink">
-        {Object.entries(colors).map(([country, color]) => (
-          <li key={country} class="flex items-center gap-2">
-            <span class="size-3 rounded-full" style={{ backgroundColor: color }} />
-            {country}
+      <ul class="shrink-0 space-y-3 text-xs text-ink" aria-label="Colour legend">
+        {Object.entries(groupColors).map(([group, color]) => (
+          <li key={group} class="flex items-start gap-2">
+            <span
+              class="mt-0.5 size-3 shrink-0 rounded-full border border-ink"
+              style={{ backgroundColor: color }}
+            />
+            <div>
+              <p class="font-bold">{group}</p>
+              <p class="text-graphite">
+                {companies.filter((company) => company.group === group).length} companies
+              </p>
+            </div>
           </li>
         ))}
       </ul>
